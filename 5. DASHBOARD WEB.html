@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Network Dashboard</title>
+    <script>
+        async function loadData() {
+            let res = await fetch("http://localhost:8000/traffic");
+            let data = await res.json();
+
+            let table = document.getElementById("table");
+            table.innerHTML = "";
+
+            data.forEach(d => {
+                let row = `
+                <tr>
+                    <td>${d.ip}</td>
+                    <td>${d.hostname}</td>
+                    <td>${d.mac}</td>
+                    <td>${d.mb.toFixed(2)} MB</td>
+                </tr>`;
+                table.innerHTML += row;
+            });
+        }
+
+        setInterval(loadData, 5000);
+    </script>
+</head>
+<body onload="loadData()">
+
+<h2> Network Usage Dashboard</h2>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>IP</th>
+            <th>Hostname</th>
+            <th>MAC</th>
+            <th>Usage</th>
+        </tr>
+    </thead>
+    <tbody id="table"></tbody>
+</table>
+
+</body>
+</html>
